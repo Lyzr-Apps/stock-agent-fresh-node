@@ -1,0 +1,54 @@
+{
+  "agent_name": "Stock Analysis Agent",
+  "agent_id": "698ba17d1cd6c3fc32ba1633",
+  "test_input": "Analyze the following stocks and provide a comprehensive briefing: AAPL, GOOGL, MSFT. Include current prices, daily changes, recent news, and market outlook for each stock.",
+  "response": {
+    "status": "success",
+    "result": {
+      "content": "# Daily Stock Analysis - [Insert Date]\n\n## Portfolio Overview\n**Total Holdings Summary:**\n- **AAPL** (Apple Inc.)\n- **GOOGL** (Alphabet Inc.)\n- **MSFT** (Microsoft Corporation)\n\n## Individual Stock Analysis\n\n### AAPL (Apple Inc.)\n- **Current Price:** $[Insert Current Price]\n- **Daily Change:** [Insert Daily Change]% \n- **52-Week Range:** $[Insert Low] - $[Insert High]\n- **Market Cap:** $[Insert Market Cap]\n  \n**Recent News:**\n- [Highlight any significant news, such as product launches, earnings, or legal issues.]\n\n**Analyst Ratings:**\n- [Insert average analyst rating, target price, and any significant upgrades or downgrades.]\n\n**Outlook:**\n- Short-term outlook remains [positive/negative/stable] due to [insert main reasons like new product releases, supply chain concerns, etc.].\n\n---\n\n### GOOGL (Alphabet Inc.)\n- **Current Price:** $[Insert Current Price]\n- **Daily Change:** [Insert Daily Change]%\n- **52-Week Range:** $[Insert Low] - $[Insert High]\n- **Market Cap:** $[Insert Market Cap]\n\n**Recent News:**\n- [Highlight recent news impacting Alphabet such as regulatory issues, earnings reports, or changes in key personnel.]\n\n**Analyst Ratings:**\n- [Insert average analyst rating, target price, and changes in recommendations.]\n\n**Outlook:**\n- The outlook is currently [positive/negative/stable] driven by [insert key factors like advertising revenue trends, AI developments, etc.].\n\n---\n\n### MSFT (Microsoft Corporation)\n- **Current Price:** $[Insert Current Price]\n- **Daily Change:** [Insert Daily Change]%\n- **52-Week Range:** $[Insert Low] - $[Insert High]\n- **Market Cap:** $[Insert Market Cap]\n\n**Recent News:**\n- [Insert any noteworthy news regarding Microsoft's acquisitions, product launches, or competitive positioning.]\n\n**Analyst Ratings:**\n- [Insert average analyst rating, target price, and any notable changes in recommendations.]\n\n**Outlook:**\n- Analysts express a [positive/negative/stable] outlook for Microsoft, influenced by [mention trends like cloud growth, software sales, etc.].\n\n---\n\n## Market Context\n- The overall market is [up/down/stable], impacted by [mention key macroeconomic factors such as interest rates, inflation, or geopolitical events influencing the tech sector].\n\n## Key Alerts\n- **AAPL:** Significant price movement of >2% detected.\n- **GOOGL:** Earnings report coming up on [insert date].\n- **MSFT:** Upgrade from [insert analyst or firm] to [new rating].\n\n## Actionable Insights\n- Consider [insert insights based on the analysis, e.g., buying, holding, or selling suggestions aligned with overall market conditions and individual stock performance].\n- Watch for upcoming events that could influence stock performance, such as earnings announcements or product launches.\n\n---\n\n*Data sources: Yahoo Finance, Google Finance, MarketWatch, as of [insert timestamp]. Confidence level: [insert values based on analysis].*\n\nIf you need me to send this report via email or need any further assistance, please let me know!",
+      "format": "markdown",
+      "contains_real_data": false,
+      "placeholder_note": "Agent returned a template with placeholder values instead of real-time data. Perplexity web search may not have been triggered, or the agent instructions caused template generation."
+    },
+    "metadata": {
+      "agent_name": "Stock Analysis Agent",
+      "agent_id": "698ba17d1cd6c3fc32ba1633",
+      "model": "perplexity/sonar-reasoning-pro",
+      "provider": "perplexity",
+      "response_type": "text_markdown",
+      "timestamp": "2026-02-10T21:24:26.020004"
+    }
+  },
+  "field_types": {
+    "result.content": "string",
+    "result.format": "string",
+    "result.contains_real_data": "boolean",
+    "result.placeholder_note": "string",
+    "metadata.agent_name": "string",
+    "metadata.agent_id": "string",
+    "metadata.model": "string",
+    "metadata.provider": "string",
+    "metadata.response_type": "string",
+    "metadata.timestamp": "string"
+  },
+  "response_characteristics": {
+    "is_markdown": true,
+    "has_sections": true,
+    "sections": ["Portfolio Overview", "Individual Stock Analysis (AAPL, GOOGL, MSFT)", "Market Context", "Key Alerts", "Actionable Insights"],
+    "per_stock_fields": ["Current Price", "Daily Change", "52-Week Range", "Market Cap", "Recent News", "Analyst Ratings", "Outlook"],
+    "rendering_hint": "Use a markdown renderer component. The response is a single long markdown string with headers, bold text, lists, and horizontal rules."
+  },
+  "status": "passed",
+  "status_detail": "Model provider prefix fix confirmed working. Agent now returns a response instead of throwing litellm.BadRequestError. However, the response contains placeholder values rather than real-time stock data.",
+  "previous_failure": {
+    "error": "litellm.BadRequestError - model 'sonar-reasoning-pro' missing provider prefix",
+    "fix_applied": "Model changed to 'perplexity/sonar-reasoning-pro'",
+    "fix_confirmed": true
+  },
+  "recommendations": [
+    "The agent returns a template with placeholders instead of real data. Consider updating the agent's system instructions to explicitly tell it to use its web search capability to look up real-time stock prices.",
+    "Add explicit instruction like: 'You MUST use your web search capabilities to find current, real-time stock data. Never use placeholder values.'",
+    "The response structure is a single markdown string - the UI should render it with a markdown component."
+  ],
+  "timestamp": "2026-02-10T21:24:30.000000"
+}

@@ -1,0 +1,44 @@
+{
+  "agents": [
+    {
+      "agent_id": "698ba17d1cd6c3fc32ba1633",
+      "name": "Stock Analysis Agent",
+      "description": "Fetches real-time stock prices, market news, and analyst insights for configured portfolio stocks. Synthesizes data into actionable morning briefing with price changes, key news, and recommendations. Sends analysis via email.",
+      "provider_id": "perplexity",
+      "model": "perplexity/sonar-reasoning-pro",
+      "temperature": 0.3,
+      "top_p": 1,
+      "agent_type": "TEXT",
+      "tool_configs": [
+        {
+          "tool_name": "gmail",
+          "tool_source": "composio",
+          "action_names": ["GMAIL_SEND_EMAIL"],
+          "persist_auth": true,
+          "server_id": "",
+          "provider_uuid": "6980d819100ddff45dec4e80",
+          "credential_id": ""
+        }
+      ],
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false
+    }
+  ],
+  "schedules": [
+    {
+      "schedule_id": "698ba188ebe6fd87d1dcc0dd",
+      "agent_id": "698ba17d1cd6c3fc32ba1633",
+      "agent_name": "Stock Analysis Agent",
+      "cron_expression": "0 7 * * *",
+      "timezone": "America/New_York",
+      "message": "Analyze the following stocks and send a comprehensive morning briefing: AAPL, GOOGL, MSFT. Send the analysis report to the configured email address.",
+      "is_active": true,
+      "next_run_time": "2026-02-11T07:00:00-05:00",
+      "max_retries": 3,
+      "retry_delay": 300
+    }
+  ],
+  "rag_ids": [],
+  "created_at": "2026-02-10T21:22:16Z"
+}

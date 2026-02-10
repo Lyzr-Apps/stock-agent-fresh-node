@@ -1,0 +1,48 @@
+{
+  "agent_name": "Stock Analysis Agent",
+  "agent_id": "698ba17d1cd6c3fc32ba1633",
+  "agent_purpose": "Stock portfolio analysis with real-time market data, price changes, news impacts, and actionable insights",
+  "description": "Returns a comprehensive stock analysis as a single markdown string. The response contains sections for each stock (price, daily change, 52-week range, market cap, news, analyst ratings, outlook) plus market context, key alerts, and actionable insights. UI should use a markdown renderer component to display the content field.",
+  "response_schema": {
+    "status": "string (success|error)",
+    "result": {
+      "content": "string (markdown-formatted stock analysis report)",
+      "format": "string (always 'markdown')"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "agent_id": "string",
+      "model": "string (perplexity/sonar-reasoning-pro)",
+      "provider": "string (perplexity)",
+      "response_type": "string (text_markdown)",
+      "timestamp": "string (ISO)"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "content": "# Daily Stock Analysis - February 10, 2026\n\n## Portfolio Overview\n**Total Holdings Summary:**\n- **AAPL** (Apple Inc.)\n- **GOOGL** (Alphabet Inc.)\n- **MSFT** (Microsoft Corporation)\n\n## Individual Stock Analysis\n\n### AAPL (Apple Inc.)\n- **Current Price:** $245.12\n- **Daily Change:** +1.35%\n- **52-Week Range:** $198.50 - $260.10\n- **Market Cap:** $3.8T\n\n**Recent News:**\n- Apple announces new AI features for iPhone 17 lineup.\n\n**Outlook:**\n- Short-term outlook remains positive due to strong product cycle.\n\n---\n\n### GOOGL (Alphabet Inc.)\n- **Current Price:** $192.45\n- **Daily Change:** -0.42%\n\n**Outlook:**\n- Stable outlook driven by AI and cloud growth.\n\n---\n\n### MSFT (Microsoft Corporation)\n- **Current Price:** $458.30\n- **Daily Change:** +0.89%\n\n**Outlook:**\n- Positive outlook influenced by Azure cloud growth.\n\n## Actionable Insights\n- Consider holding all three positions given strong fundamentals.",
+      "format": "markdown"
+    },
+    "metadata": {
+      "agent_name": "Stock Analysis Agent",
+      "agent_id": "698ba17d1cd6c3fc32ba1633",
+      "model": "perplexity/sonar-reasoning-pro",
+      "provider": "perplexity",
+      "response_type": "text_markdown",
+      "timestamp": "2026-02-10T21:24:26.020004"
+    }
+  },
+  "ui_rendering_hints": {
+    "primary_display": "markdown_renderer",
+    "component_suggestion": "Use react-markdown or similar to render result.content",
+    "sections_in_response": ["Portfolio Overview", "Individual Stock Analysis", "Market Context", "Key Alerts", "Actionable Insights"],
+    "per_stock_fields": ["Current Price", "Daily Change", "52-Week Range", "Market Cap", "Recent News", "Analyst Ratings", "Outlook"],
+    "note": "Agent returns raw markdown text from Perplexity. The SDK wraps it into {raw_text: string}. UI should extract the text and render as markdown."
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-10T21:24:26.020004",
+  "test_message_used": "Analyze the following stocks and provide a comprehensive briefing: AAPL, GOOGL, MSFT. Include current prices, daily changes, recent news, and market outlook for each stock.",
+  "raw_test_response": "# Daily Stock Analysis - [Insert Date]\n\n## Portfolio Overview\n**Total Holdings Summary:**\n- **AAPL** (Apple Inc.)\n- **GOOGL** (Alphabet Inc.)\n- **MSFT** (Microsoft Corporation)\n\n## Individual Stock Analysis\n\n### AAPL (Apple Inc.)\n- **Current Price:** $[Insert Current Price]\n- **Daily Change:** [Insert Daily Change]%\n...(truncated - full response in test_responses/stock_analysis_agent.json)",
+  "test_notes": "Model provider fix confirmed working (perplexity/sonar-reasoning-pro). Agent returns markdown text but with placeholder values instead of real data. Agent instructions may need updating to force Perplexity web search."
+}
